@@ -1,0 +1,666 @@
+<title>BalaPoshana AI</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: dark olive hero (huge type, mascot, docked AI chat) over a white page of olive-tinted cards. One deliberate light look. */
+:root{--bg:#FFFFFF;--card:#FFFFFF;--ink:#1F2610;--muted:#5C6445;--line:#DCE3C4;
+--olive:#556B2F;--olive-d:#3B4A1F;--olive-x:#1B2210;--olive-l:#8A9A3B;--lime:#C5D58A;--olive-t:#EEF2DE;--olive-t2:#F7F9EE;
+--snack:#B4C94A;--gold-d:#5F7320;--gold:#6B8E23;--terra-d:#556B2F;--indigo:#1B2210;--milk:#5E8F82;
+--crimson:#3B4A1F;--emerald:#5A7A1E;--fiber:#A3B73C;
+--gold-t:#EEF2DE;--terra-t:#F3F6E6;--em-t:#E7EEC9;--fi-t:#F1F5DA;--cr-t:#E4E9D0;--ind-t:#EDEFE6;--milk-t:#E1EFEB;
+--shadow:0 1px 2px rgba(31,38,16,.06),0 10px 28px rgba(31,38,16,.08);color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3,h4{font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif;letter-spacing:-.015em;text-wrap:balance;margin:0}
+em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--olive-l);outline-offset:2px}
+.num{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+.in{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main.in{padding-block:8px 110px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.sec{margin-top:56px;scroll-margin-top:16px}
+.eye{display:block;font:700 .74rem "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--olive);margin-bottom:6px}
+.sec>h2{font-size:clamp(1.8rem,4.4vw,2.7rem);font-weight:800;line-height:1.05}
+.sec>h2 em{font-size:1.12em;color:var(--olive)}
+.sec>.lead{margin:10px 0 20px;color:var(--muted);max-width:68ch}
+.ic{flex:none;vertical-align:-3px}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.rise{animation:rise .45s ease-out backwards}
+/* hero */
+.hero{position:relative;color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);background:radial-gradient(900px 520px at 80% 28%,rgba(138,154,59,.55),transparent 62%),radial-gradient(700px 420px at 4% 0%,rgba(107,142,35,.38),transparent 60%),var(--olive-x);overflow:hidden}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-block:16px}
+.brand{display:flex;align-items:center;gap:10px;font:800 1.02rem "Plus Jakarta Sans",Inter,sans-serif}
+.mark{width:36px;height:36px;border-radius:11px;background:#fff;color:var(--olive);display:grid;place-items:center;flex:none}
+.links{display:flex;gap:4px}
+.links button{border:0;background:transparent;color:#DCE6B5;padding:8px 12px;border-radius:999px;font-weight:600;font-size:.88rem}
+.links button:hover{background:rgba(255,255,255,.1);color:#fff}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:stretch;padding-block:18px 60px}
+.htext{min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.badge{display:inline-flex;gap:7px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 13px;font-size:.78rem;font-weight:600;color:#E9F0CB}
+.hero h1{font-size:clamp(2.7rem,7.4vw,5.6rem);font-weight:800;line-height:.95;margin-top:18px;letter-spacing:-.035em}
+.hero h1 em{color:var(--lime);font-size:1.18em;letter-spacing:-.01em}
+.sub{margin:12px 0 0;font:600 1.05rem "Plus Jakarta Sans",Inter,sans-serif;color:var(--lime)}
+.lede{margin:14px 0 0;max-width:52ch;color:#DCE6B5;font-size:1.02rem}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.ask{display:inline-flex;gap:8px;align-items:center;border:0;border-radius:999px;padding:14px 24px;background:#fff;color:var(--olive-d);font:800 .96rem "Plus Jakarta Sans",Inter,sans-serif;animation:glow 2.6s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(197,213,138,0),0 6px 20px rgba(197,213,138,.3)}50%{box-shadow:0 0 0 8px rgba(197,213,138,.2),0 6px 26px rgba(197,213,138,.5)}}
+.ghost{border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#fff;border-radius:999px;padding:13px 22px;font:700 .92rem "Plus Jakarta Sans",Inter,sans-serif}
+.ghost:hover{background:rgba(255,255,255,.1)}
+.agewrap{margin-top:26px}
+.agel{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--lime);margin-bottom:8px}
+.seg{display:inline-flex;background:var(--olive-t);border-radius:999px;padding:4px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:8px 14px;border-radius:999px;font:700 .84rem "Plus Jakarta Sans",Inter,sans-serif;color:var(--olive-d)}
+.seg button[aria-pressed=true]{background:var(--olive);color:#fff;box-shadow:0 2px 6px rgba(59,74,31,.3)}
+.seg.dk{background:rgba(255,255,255,.1)}
+.seg.dk button{color:#E4EBC9}
+.seg.dk button[aria-pressed=true]{background:#fff;color:var(--olive-d);box-shadow:none}
+.seg.sm button{padding:6px 11px;font-size:.8rem}
+.mrow{display:flex;align-items:flex-end;gap:14px;margin-top:auto;padding-top:26px}
+.mascot{width:150px;height:auto;flex:none;animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-7px)}}
+.bubble{position:relative;margin-bottom:70px;max-width:300px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:18px 18px 18px 4px;padding:12px 15px;font:italic 400 1.18rem/1.25 "Instrument Serif",Georgia,serif;color:#F1F6DA}
+/* docked chat */
+.dock{display:flex;flex-direction:column;min-width:0;background:#fff;color:var(--ink);border-radius:24px;box-shadow:0 28px 70px rgba(0,0,0,.4);overflow:hidden;height:min(660px,calc(100vh - 100px));min-height:520px}
+.chead{display:flex;gap:12px;align-items:center;padding:14px 18px;background:var(--olive-t);border-bottom:1px solid var(--line)}
+.chead b{display:block;font:800 .98rem "Plus Jakarta Sans",Inter,sans-serif}
+.chead span{font-size:.76rem;color:var(--muted);display:flex;align-items:center;gap:6px}
+.live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#6B8E23;box-shadow:0 0 0 3px rgba(107,142,35,.25)}
+.bav-w{width:44px;height:44px;border-radius:14px;background:var(--olive-x);display:grid;place-items:center;flex:none}
+.bav{width:34px;height:32px}
+.msgs{flex:1;min-height:0;overflow:auto;padding:16px 18px;display:grid;gap:12px;align-content:start;background:#fff}
+.m{max-width:94%;border-radius:16px;padding:10px 14px;font-size:.9rem;min-width:0;overflow-wrap:anywhere}
+.m p{margin:0 0 8px}.m p:last-child{margin:0}.m ul{margin:4px 0 8px;padding-left:18px}.m li{margin-bottom:3px}
+.m.u{justify-self:end;background:var(--olive);color:#fff;border-bottom-right-radius:4px}
+.m.b{background:var(--olive-t2);border:1px solid var(--line);border-bottom-left-radius:4px}
+.m .rl{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.m .rl button,.m .ac button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 10px;text-align:left;font-size:.84rem;font-weight:600}
+.m .rl button:hover,.m .ac button:hover{border-color:var(--olive-l)}
+.m .ac{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.m .cols{display:grid;grid-template-columns:1fr 1fr;gap:8px}.m .cols div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.84rem}
+.dots span{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--olive-l);margin-right:4px;animation:bl 1s infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes bl{50%{opacity:.25}}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:10px 18px 10px;max-height:150px;overflow:auto;border-top:1px solid var(--line);flex:none}
+.chl{flex:1 0 100%;margin:0;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:.78rem;text-align:left;color:var(--olive-d);font-weight:600}
+.chips button:hover{border-color:var(--olive-l);background:var(--olive-t2)}
+.disc{font-size:.72rem;color:var(--muted);padding:6px 18px 6px;margin:0;flex:none}
+.inrow{display:flex;gap:8px;padding:10px 18px 16px;background:#fff}
+.inrow input{flex:1;min-width:0;border:1px solid var(--line);border-radius:999px;padding:11px 16px;background:var(--olive-t2)}
+.btn{border:0;border-radius:999px;padding:9px 16px;font-weight:700;font-size:.85rem;background:var(--olive);color:#fff;display:inline-flex;gap:6px;align-items:center}
+.btn:hover{background:var(--olive-d)}
+.btn.alt{background:#fff;color:var(--olive-d);border:1px solid var(--line)}
+.btn.alt:hover{border-color:var(--olive-l);background:var(--olive-t2)}
+/* page */
+.texture{margin-top:22px;padding:14px 18px;background:var(--olive-t);border-radius:16px;color:var(--olive-d);font-size:.92rem}
+.texture b{font-family:"Plus Jakarta Sans",Inter,sans-serif}
+.days{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.days button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:7px 12px;font-weight:700;font-size:.84rem}
+.days button[aria-pressed=true]{background:var(--olive-x);color:#fff;border-color:var(--olive-x)}
+.meters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding:22px}
+.meter .mh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ml{font:800 .98rem "Plus Jakarta Sans",Inter,sans-serif}
+.mv{font-size:1.4rem;font-weight:600}
+.mv small{font-size:.75rem;color:var(--muted);font-weight:500}
+.bar{height:12px;border-radius:99px;background:var(--olive-t);overflow:hidden;margin:8px 0 6px}
+.bar i{display:block;height:100%;border-radius:99px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.mf{display:flex;justify-content:space-between;gap:8px;font-size:.78rem;color:var(--muted);flex-wrap:wrap}
+.mf .ok{color:var(--olive);font-weight:700}.mf .low{color:#7A5A12;font-weight:700}
+.note{font-size:.78rem;color:var(--muted);padding:0 20px 16px}
+.tip{display:flex;gap:12px;margin-top:14px;padding:16px 20px;background:var(--olive-x);border-radius:18px;color:#E9F0CB}
+.tip .ic{color:var(--lime)}
+.tip h3{font-size:.98rem;margin-bottom:2px;color:#fff}
+.tip p{margin:0;font-size:.9rem}
+.tip button,.swap button.lnk{border:0;background:transparent;font-weight:700;color:var(--lime);text-decoration:underline;padding:0;margin-top:6px}
+.swap{display:flex;gap:12px;margin-top:12px;padding:14px 18px;background:var(--olive-t);border:1px solid var(--line);border-radius:16px;color:var(--olive-d);align-items:center;justify-content:space-between;flex-wrap:wrap}
+.ttbox{padding:20px}
+.strip{position:relative;height:36px;border-radius:10px;background:var(--olive-t);overflow:hidden}
+.strip i{position:absolute;top:0;bottom:0;display:block}
+.ticks{position:relative;height:22px;margin-top:4px;font-size:.7rem;color:var(--muted)}
+.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.78rem;color:var(--muted);margin-top:6px}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.ctrls{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap;margin:0 0 6px;padding-bottom:16px;border-bottom:1px dashed var(--line)}
+.ctrl label,.ctrl .lab{display:block;font-weight:700;font-size:.82rem;margin-bottom:6px}
+.ctrl input[type=range]{width:min(260px,100%);accent-color:var(--olive)}
+.checks{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.chk{background:var(--olive-t);color:var(--olive-d);border-radius:12px;padding:8px 12px;font-size:.82rem}
+.tl{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+.tl li{display:grid;grid-template-columns:128px minmax(0,1fr);gap:14px;align-items:start}
+.tm{font-size:.82rem;font-weight:600;color:var(--muted);padding-top:14px;line-height:1.3}
+.blk{border-radius:16px;padding:14px 16px;border:1px solid var(--line);border-left-width:6px;background:var(--card);min-width:0}
+.blk h3{font-size:1rem;font-weight:800}
+.blk p{margin:4px 0 0;font-size:.88rem;color:var(--muted)}
+.blk .tag{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;margin-bottom:4px}
+.t-meal{border-left-color:var(--olive)}.t-meal .tag{color:var(--olive)}
+.t-snack{border-left-color:var(--snack)}.t-snack .tag{color:#6B7A17}
+.t-milk{border-left-color:var(--milk)}.t-milk .tag{color:#3E7566}
+.t-sleep{border-left-color:var(--olive-x);background:var(--ind-t)}.t-sleep .tag{color:var(--olive-x)}
+.night{background:var(--olive-x);border-color:var(--olive-x);color:#fff}
+.night p{color:#CBD6A6}.night .tag{color:var(--lime)}.night h3{color:#fff}
+.rbtn{margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);background:var(--olive-t2);border-radius:12px;padding:8px 12px;text-align:left;width:100%}
+.rbtn:hover{border-color:var(--olive-l)}
+.rbtn b{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:.92rem;flex:1 1 200px;min-width:0}
+.bd{display:inline-flex;align-items:baseline;gap:3px;border-radius:8px;padding:2px 8px;font-size:.74rem;font-weight:600}
+.bd.p{background:var(--olive-d);color:#fff}.bd.fe{background:var(--em-t);color:var(--olive-d)}.bd.f{background:var(--fi-t);color:#4D5C17;box-shadow:inset 0 0 0 1px #D5DFA3}
+.bd small{font-weight:500;opacity:.85}
+.kind{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 10px 2px 8px;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--olive-t2);border:1px solid var(--line);color:var(--olive-d)}
+.kind::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--kc,#4F8A1F);box-shadow:0 0 0 2px #fff,0 0 0 3px var(--kc,#4F8A1F)}
+.k-chicken{--kc:#A33B22}.k-egg{--kc:#D9A21B}.k-veg{--kc:#4F8A1F}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.filters input,.filters select{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;min-width:0}
+.filters input{flex:1 1 220px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-weight:700;font-size:.83rem}
+.chip:hover{border-color:var(--olive-l)}
+.chip[aria-pressed=true]{background:var(--olive);border-color:var(--olive);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.rc{display:flex;flex-direction:column;gap:10px;text-align:left;padding:16px;min-width:0;transition:transform .18s,box-shadow .18s;border:1px solid var(--line)}
+.rc:hover{transform:translateY(-3px);border-color:var(--olive-l)}
+.rc h3{font-size:1rem;font-weight:800;line-height:1.3}
+.rc .meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:.76rem;color:var(--muted)}
+.rc .bds{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+.scrim{position:fixed;inset:0;background:rgba(27,34,16,.55);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));z-index:50}
+.scrim.right{justify-content:flex-end;padding:0}
+.modal{width:min(780px,100%);max-height:100%;overflow:auto;background:var(--card);border-radius:22px;padding:24px;position:relative;animation:rise .3s ease-out}
+.modal h2{font-size:1.5rem;font-weight:800;padding-right:44px}
+.x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:22px;margin-top:16px}
+.modal h4{font-size:.78rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:16px 0 8px}
+.modal h4:first-child{margin-top:0}
+.modal ul,.modal ol{margin:0;padding-left:20px}.modal li{margin-bottom:6px}
+.ing li{list-style:none;margin-left:-20px;display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding-bottom:4px}
+.ing li span:last-child{color:var(--muted);white-space:nowrap}
+.safety{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.safety div{border-radius:12px;padding:10px 12px;font-size:.86rem;background:var(--olive-t2);border:2px solid transparent}
+.safety div.on{border-color:var(--olive-l);background:var(--olive-t)}
+.safety b{display:block;font-size:.76rem;margin-bottom:2px}
+.callout{border-radius:12px;padding:10px 14px;font-size:.88rem;margin-top:10px}
+.c-abs{background:var(--olive-t);color:var(--olive-d)}.c-warn{background:#F6EFD9;color:#5C4510}
+.mini{display:grid;gap:8px}
+.mini .bar{height:8px;margin:3px 0 0}
+.mini .l{display:flex;justify-content:space-between;font-size:.8rem}
+.addrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.addrow select{border:1px solid var(--line);border-radius:10px;padding:7px 10px;background:#fff}
+.drawer{position:relative;width:min(450px,100%);height:100%;background:#fff;display:flex;flex-direction:column;animation:slide .3s ease-out;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-right:env(safe-area-inset-right,0px)}
+.drawer .chead{padding-right:64px}
+.drawer .dx{top:calc(14px + env(safe-area-inset-top,0px))}
+@keyframes slide{from{transform:translateX(40px);opacity:0}}
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;width:56px;height:56px;border-radius:50%;border:0;color:#fff;background:var(--olive);display:none;place-items:center;box-shadow:0 6px 20px rgba(59,74,31,.5)}
+.fab.on{display:grid}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom,0px));background:var(--olive-x);color:#fff;padding:10px 18px;border-radius:999px;font-size:.86rem;z-index:80;max-width:calc(100% - 32px)}
+.wks{overflow-x:auto;border-radius:18px}
+.wk{border-collapse:separate;border-spacing:0;min-width:980px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:18px}
+.wk th{font:800 .76rem "Plus Jakarta Sans",Inter,sans-serif;text-transform:uppercase;letter-spacing:.07em;color:var(--olive);text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);background:var(--olive-t2)}
+.wk td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.wk tr:last-child td{border-bottom:0}
+.wk .dayb{border:0;background:transparent;font-weight:800;padding:6px}
+.wk .dayb[aria-pressed=true]{background:var(--olive-x);color:#fff;border-radius:10px}
+.cell{width:100%;text-align:left;border:1px solid var(--line);border-left-width:5px;background:#fff;border-radius:10px;padding:7px 9px;font-size:.8rem;font-weight:600;line-height:1.3}
+.cell:hover{border-color:var(--olive-l)}
+.cell.chicken{border-left-color:#A33B22}.cell.egg{border-left-color:#D9A21B}.cell.veg{border-left-color:#4F8A1F}
+.dt{font-size:.74rem;line-height:1.7;white-space:nowrap}
+.wsum{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.grocery{margin-top:16px;padding:20px}
+.gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.gg h3{font-size:.95rem;margin-bottom:8px;color:var(--olive)}
+.gg label{display:flex;gap:8px;align-items:flex-start;font-size:.86rem;margin-bottom:6px}
+.gg input{accent-color:var(--olive)}
+.gg label span.q{margin-left:auto;color:var(--muted);white-space:nowrap}
+.gg input:checked+span{text-decoration:line-through;color:var(--muted)}
+.foot{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted);max-width:80ch}
+textarea.sheet{width:100%;min-height:260px;border:1px solid var(--line);border-radius:12px;padding:12px;font:500 .82rem/1.5 "JetBrains Mono",monospace;margin-top:12px}
+@media(max-width:980px){.hgrid{grid-template-columns:1fr;gap:28px;padding-bottom:40px}.meters{grid-template-columns:1fr}.mgrid{grid-template-columns:1fr}.links{display:none}.dock{height:600px}.mascot{width:120px}.bubble{margin-bottom:50px}}
+@media(max-width:560px){.tl li{grid-template-columns:1fr;gap:4px}.tm{padding-top:0}.safety{grid-template-columns:1fr}.modal{padding:18px}.ask{width:100%;justify-content:center}.ghost{width:100%}.m .cols{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{.fab,.ask,.hero,.scrim,.filters,.toast{display:none!important}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><g id="botg">
+<ellipse cx="100" cy="231" rx="52" ry="6" fill="#000" opacity=".22"/>
+<line x1="100" y1="34" x2="100" y2="19" stroke="#C5D58A" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="14" r="7" fill="#C5D58A"/>
+<circle cx="44" cy="78" r="10" fill="#C5D58A"/><circle cx="156" cy="78" r="10" fill="#C5D58A"/>
+<rect x="48" y="34" width="104" height="86" rx="36" fill="#fff"/><rect x="60" y="48" width="80" height="56" rx="26" fill="#2B3515"/>
+<ellipse cx="82" cy="72" rx="7" ry="9" fill="#C5D58A"/><ellipse cx="118" cy="72" rx="7" ry="9" fill="#C5D58A"/>
+<path d="M88 89q12 9 24 0" stroke="#C5D58A" stroke-width="4" fill="none" stroke-linecap="round"/>
+<rect x="76" y="196" width="18" height="28" rx="8" fill="#fff"/><rect x="106" y="196" width="18" height="28" rx="8" fill="#fff"/>
+<ellipse cx="84" cy="226" rx="14" ry="6" fill="#C5D58A"/><ellipse cx="116" cy="226" rx="14" ry="6" fill="#C5D58A"/>
+<path d="M66 146q-28 10-26 36" stroke="#fff" stroke-width="15" stroke-linecap="round" fill="none"/><circle cx="40" cy="186" r="9" fill="#C5D58A"/>
+<rect x="64" y="126" width="72" height="72" rx="28" fill="#fff"/><rect x="82" y="142" width="36" height="28" rx="10" fill="#E4EBC9"/>
+<path d="M100 164c-9-3-12-10-10-17 8 0 14 4 10 17z" fill="#556B2F"/>
+<path d="M134 146q22 0 34 16" stroke="#fff" stroke-width="15" stroke-linecap="round" fill="none"/>
+<path d="M150 166h44a22 22 0 0 1-44 0z" fill="#8A9A3B"/><ellipse cx="172" cy="166" rx="22" ry="5" fill="#E8B93A"/>
+</g></defs></svg>
+<header class="hero" id="hero"><div class="in">
+<nav class="nav" aria-label="Sections"><div class="brand"><span class="mark" data-ic="leaf" data-s="20"></span><span>BalaPoshana AI</span></div>
+<div class="links"><button data-act="go" data-v="meter">Tracker</button><button data-act="go" data-v="timetable">Timetable</button><button data-act="go" data-v="recipes">Recipes</button><button data-act="go" data-v="week">Weekly plan</button></div></nav>
+<div class="hgrid"><div class="htext">
+<span class="badge"><span data-ic="leaf" data-s="14"></span> Guntur &amp; Andhra local produce · Ages 1 to 3</span>
+<h1>BalaPoshana <em>AI</em></h1>
+<p class="sub">Andhra Toddler Protein, Iron &amp; Fiber Planner</p>
+<p class="lede">Chicken, egg and plant-based home cooking from Guntur, planned around naps and milk feeds, with protein, iron and fiber counted for you.</p>
+<div class="cta"><button class="ask" data-act="openDrawer"><span data-ic="spark" data-s="18"></span> Ask AI Meal Planner</button><button class="ghost" data-act="go" data-v="timetable">See the 24-hour timetable</button></div>
+<div class="agewrap"><span class="agel">Toddler age</span><div class="seg dk" id="agesel" role="group" aria-label="Toddler age group"></div></div>
+<div class="mrow"><svg class="mascot" viewBox="0 0 200 240" role="img" aria-label="Friendly helper robot holding a bowl of dal"><use href="#botg"/></svg><p class="bubble">Meet Poshi, your meal and sleep assistant. Ask me about iron at lunch, nap times or night feeds.</p></div>
+</div>
+<aside class="dock" id="dock" aria-label="AI Meal and Schedule Assistant"></aside></div>
+</div></header>
+<main class="in">
+<div id="tex"></div>
+<section class="sec" id="meter"></section>
+<section class="sec" id="timetable"></section>
+<section class="sec" id="recipes"></section>
+<section class="sec" id="week"></section>
+<p class="foot">BalaPoshana AI gives general feeding and sleep guidance for healthy toddlers. Nutrient figures are estimates per small toddler serving and vary with ingredients. It does not replace advice from your pediatrician, especially for allergies, poor weight gain, anemia concerns or medical conditions. Never give honey before 12 months, whole nuts, hard chunks or unstrained fibrous pods to young children.</p>
+</main>
+<button class="fab" id="fab" data-act="openDrawer" aria-label="Ask AI Meal Planner"></button>
+<div id="mroot"></div>
+<div id="droot"></div>
+<div id="toast"></div>
+<script>
+"use strict";
+const $=(s,r=document)=>r.querySelector(s);
+const ICON={
+x:'<path d="M18 6 6 18M6 6l12 12"/>',
+search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+send:'<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+spark:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 17v4M17 19h4"/>',
+clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+copy:'<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+cart:'<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>',
+bulb:'<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/>',
+leaf:'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.9-5.5 6-7"/>',
+utensils:'<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>'};
+const ic=(n,s=18)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+const AGES={
+"12":{label:"12–18 Months",alt:"1–1.5 years",p:13,fe:7,f:14,scale:0.8,nap:120,young:true,
+tex:"Finely minced or shredded chicken (rice-grain size), smooth-to-lumpy mashes and soft finger foods that melt in the mouth. Naps run about 2 hours."},
+"18":{label:"18–24 Months",alt:"1.5–2 years",p:14,fe:8,f:16,scale:1.0,nap:105,young:true,
+tex:"Soft shreds and small soft bites your toddler can pick up or spoon. No salt yet. Naps run about 1 hour 45 minutes."},
+"24":{label:"2–3 Years",alt:"2–3 years",p:16,fe:9,f:19,scale:1.2,nap:90,young:false,
+tex:"Tender bite-size pieces and finger foods such as tikki strips, always seated and supervised. Naps run about 1.5 hours and many toddlers no longer need night milk."}};
+const SLOTS=[["breakfast","Breakfast"],["snack","Mid-morning"],["lunch","Lunch"],["evening","Evening snack"],["dinner","Dinner"]];
+const DAYS=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+const KIND={chicken:"Chicken",egg:"Egg",veg:"Vegetarian"};
+const CATS=[["C","Fresh Chicken & Eggs"],["D","Dals & Millets"],["G","Iron-Rich Greens & Veggies"],["F","Fruits"],["N","Nuts & Seeds"],["P","Pantry & Dairy"]];
+
+/* Recipe fields: id, name, kind, slots, p (g), fe (mg), f (g) per small toddler serving; ing = [name, qty, unit, category]; batch makes 2 servings. */
+const R=[
+{id:"kodi-khichdi",name:"Guntur-Style Mild Kodi & Dal Khichdi",kind:"chicken",slots:["lunch","dinner"],p:8,fe:1.6,f:2.6,time:30,
+sub:"Pressure-cooked boneless chicken, moong dal, rice and carrot with homemade ghee",
+ing:[["Boneless chicken thigh or breast, skinless",100,"g","C"],["Rice",60,"g","D"],["Moong dal (split yellow)",50,"g","D"],["Carrot, grated",50,"g","G"],["Garlic cloves",2,"pc","G"],["Turmeric powder",0.25,"tsp","P"],["Jeera (cumin seeds)",0.5,"tsp","P"],["Homemade ghee",3,"tsp","P"],["Water",500,"ml","X"]],
+steps:["Rinse the rice and moong dal together and soak for 15 minutes.","Heat 1 tsp ghee in a pressure cooker. Add jeera, crushed garlic and the chicken pieces and saute for 2 minutes without browning.","Add the drained rice and dal, carrot, turmeric and 500 ml water. Pressure cook for 4 whistles.","Open once the pressure drops. Shred the chicken with two forks and mash everything to your toddler's texture.","Stir in the remaining 2 tsp ghee, cool to lukewarm and serve. Refrigerate the second portion within 2 hours and use it within 24 hours."],
+young:"Mash or blend the chicken into fine threads about the size of a grain of rice. Keep the khichdi loose and porridge-like so the meat is never dry.",
+older:"Shred into soft flakes or tiny soft pieces about 1 cm. The khichdi can be thicker and your toddler can self-feed with a spoon, seated.",
+tip:"Chicken in the same meal helps your toddler absorb more iron from the dal. Offer a guava slice or a few drops of lime on the side and keep milk at least an hour away."},
+{id:"kodi-charu",name:"Andhra Kodi Charu (Chicken & Mulakkada Soup)",kind:"chicken",slots:["evening","dinner"],p:4.5,fe:0.8,f:0.8,time:35,
+sub:"Slow-simmered boneless chicken and drumstick pod broth with garlic, jeera and pepper",
+ing:[["Boneless chicken, skinless",80,"g","C"],["Drumstick (mulakkada) pod",1,"pc","G"],["Garlic cloves, crushed",2,"pc","G"],["Jeera",0.5,"tsp","P"],["Black pepper powder",1,"pinch","P"],["Turmeric powder",0.25,"tsp","P"],["Ghee",1,"tsp","P"],["Water",500,"ml","X"]],
+steps:["Cut the drumstick pod into 5 cm pieces. Add to a cooker with the chicken, garlic, turmeric and water.","Pressure cook for 5 whistles, then let it settle.","Scrape the soft pulp out of the pod and discard the fibrous skin and hard bits.","Shred the chicken finely. Temper ghee with jeera, then add the broth, pulp, chicken and a pinch of pepper. Simmer 5 minutes.","Serve warm. Strain through a fine sieve if serving as a drink in a cup."],
+young:"Serve the strained broth with a spoonful of very fine chicken threads. Never offer pod pieces: the fibres are a choking risk.",
+older:"Serve with shredded chicken and the soft pulp, or pour over soft rice. Always remove every piece of fibrous skin.",
+tip:"A good immunity-friendly snack soup. Keep it an hour or more away from a milk feed and serve a vitamin C fruit at the next meal."},
+{id:"keema-palak-pulao",name:"Kodi Keema & Palakura Soft Pulao",kind:"chicken",slots:["lunch","dinner"],p:7,fe:1.9,f:2.2,time:30,
+sub:"Minced chicken with spinach: heme and plant iron in one pot",
+ing:[["Minced chicken (keema)",90,"g","C"],["Palakura (spinach), chopped",80,"g","G"],["Rice",70,"g","D"],["Garlic cloves",2,"pc","G"],["Jeera",0.5,"tsp","P"],["Turmeric powder",0.25,"tsp","P"],["Ghee",3,"tsp","P"],["Water",350,"ml","X"]],
+steps:["Wash the rice and soak for 15 minutes.","Heat 1 tsp ghee in a cooker, add jeera and garlic, then the keema. Cook 3 minutes, breaking up lumps.","Add spinach, turmeric, drained rice and 350 ml water. Cook for 3 whistles.","Mash gently with the back of a ladle so the pulao is soft and moist.","Stir in the remaining ghee, cool slightly and serve."],
+young:"Use a stick blender for 3 or 4 pulses so the keema becomes fine and the rice stays soft. Keep it moist, not dry.",
+older:"Leave the keema in small soft crumbs and serve the pulao slightly firmer for self-feeding with fingers or a spoon.",
+tip:"Spinach iron is non-heme. The chicken in the same bowl helps you absorb more of it. Add a squeeze of lime once cooled."},
+{id:"chicken-tikki",name:"Soft Chicken & Chilakada Dumpa Tikki",kind:"chicken",slots:["lunch","dinner","evening"],p:6,fe:1.3,f:2.4,time:35,
+sub:"Sweet potato and chicken patties pan-seared in ghee",
+ing:[["Cooked minced chicken",80,"g","C"],["Sweet potato (chilakada dumpa), boiled",160,"g","G"],["Rice flour or oats powder",2,"tbsp","D"],["Jeera powder",0.25,"tsp","P"],["Turmeric powder",0.25,"tsp","P"],["Ghee",3,"tsp","P"]],
+steps:["Boil and peel the sweet potato. Mash until smooth.","Cook the chicken until no pink remains, then mince it very fine.","Mix chicken, sweet potato, flour, jeera and turmeric into a soft dough.","Shape 4 small flat patties. Heat 1 tsp ghee on a non-stick tawa and cook each side 3 to 4 minutes on medium heat until golden and cooked through.","Cool and cut into finger strips."],
+young:"Make the patties thin and very soft, and cut into strips that crumble easily. Skip the crisp crust.",
+older:"Serve as finger strips or small squares. A light golden crust is fine. Seat your toddler for every bite.",
+tip:"Serve with a few guava or tomato slices. The vitamin C helps with the plant iron from the sweet potato."},
+{id:"egg-uttapam",name:"Soft Egg & Palakura Mini Uttapam",kind:"egg",slots:["breakfast"],p:5.5,fe:1.2,f:1.6,time:20,
+sub:"Complete protein breakfast with spinach",
+ing:[["Eggs",1,"pc","C"],["Palakura (spinach), blanched and pureed",40,"g","G"],["Rice flour",3,"tbsp","D"],["Jeera",0.25,"tsp","P"],["Ghee",2,"tsp","P"],["Water",80,"ml","X"]],
+steps:["Blanch the spinach for 1 minute and blend smooth.","Whisk the egg with the puree, rice flour, jeera and water into a pouring batter.","Heat a non-stick tawa with a little ghee. Pour 4 small rounds.","Cover and cook 2 minutes, flip, and cook until the egg is fully set with no wet patches.","Cool slightly and tear or cut to size."],
+young:"Tear into small soft pieces. Make sure the egg is fully cooked and not rubbery.",
+older:"Cut into strips for finger feeding. Serve with a guava or sweet lime piece.",
+tip:"Egg iron is absorbed less well than chicken iron, so serve with a vitamin C fruit and keep milk an hour or more away."},
+{id:"egg-dal-rice",name:"Mashed Egg & Beerakaya Ghee Dal Rice",kind:"egg",slots:["lunch","dinner"],p:7,fe:1.4,f:2.4,time:30,
+sub:"Gentle on toddler tummies",
+ing:[["Eggs, hard boiled",1,"pc","C"],["Beerakaya (ridge gourd), peeled",100,"g","G"],["Kandi pappu (toor dal)",40,"g","D"],["Rice",60,"g","D"],["Ghee",3,"tsp","P"],["Turmeric powder",0.25,"tsp","P"],["Jeera",0.5,"tsp","P"],["Water",450,"ml","X"]],
+steps:["Hard boil the egg for 10 minutes, cool and peel.","Cook rice, dal, chopped ridge gourd and turmeric together for 4 whistles.","Mash the dal rice well. Temper 1 tsp ghee with jeera and stir in.","Mash the egg with a fork and fold into the warm dal rice.","Top with the remaining ghee and serve lukewarm."],
+young:"Mash the egg yolk and white into the rice until no lumps remain.",
+older:"Mash coarsely or serve the egg in small soft pieces on the side.",
+tip:"Add a few drops of lime or a tomato slice for vitamin C to improve iron absorption from the dal."},
+{id:"pesara-attu",name:"Sprouted Pesara Attu with Grated Carrot",kind:"veg",slots:["breakfast","dinner"],p:5,fe:1.3,f:2.6,time:25,
+sub:"Green moong dal crepe rich in plant protein and fiber",
+ing:[["Sprouted whole green moong (pesara)",80,"g","D"],["Rice, soaked",1,"tbsp","D"],["Carrot, finely grated",40,"g","G"],["Jeera",0.25,"tsp","P"],["Ghee or oil",2,"tsp","P"],["Water",60,"ml","X"]],
+steps:["Soak moong overnight and sprout for 12 to 24 hours in a covered bowl.","Grind the sprouts with the rice, jeera and water into a smooth batter.","Stir in grated carrot.","Make small thin attus on a hot tawa with a little ghee. Cook both sides until fully cooked and dry.","Cool and cut to size."],
+young:"Cook the attu thin and soft, and tear into tiny pieces. Always cook sprouts fully.",
+older:"Cut into strips or triangles for finger feeding.",
+tip:"Serve with a few drops of lime or a vitamin C fruit. Sprouting also improves iron availability from moong."},
+{id:"ragi-oats-idli",name:"Ragi & Oats Steamed Idli",kind:"veg",slots:["breakfast","evening"],p:3.2,fe:1.5,f:2.2,time:35,
+sub:"Iron, calcium and soluble fiber in one soft idli",
+ing:[["Ragi flour",40,"g","D"],["Oats powder",30,"g","D"],["Semolina (rava)",30,"g","D"],["Fresh curd",60,"g","P"],["Carrot, grated fine",20,"g","G"],["Water",100,"ml","X"]],
+steps:["Mix ragi, oats, semolina and curd with water into a thick batter. Rest 20 minutes.","Stir in grated carrot.","Grease idli moulds with ghee and fill each.","Steam for 12 to 14 minutes until a toothpick comes out clean.","Cool before unmoulding."],
+young:"Crumble into soft pieces and moisten with ghee or dal for smooth swallowing.",
+older:"Serve whole or quartered. Dip in mild dal or vegetable gravy.",
+tip:"Ragi has calcium, so serve breakfast at least an hour after milk and add a vitamin C fruit."},
+{id:"jowar-upma",name:"Jowar & Vegetable Upma",kind:"veg",slots:["breakfast","dinner"],p:3,fe:1.1,f:2.8,time:25,
+sub:"High fiber and slow-release energy",
+ing:[["Jowar (jonna) rava",50,"g","D"],["Carrot",30,"g","G"],["Green peas",30,"g","G"],["French beans",30,"g","G"],["Ghee",3,"tsp","P"],["Jeera",0.5,"tsp","P"],["Turmeric powder",0.25,"tsp","P"],["Water",250,"ml","X"]],
+steps:["Dry roast the jowar rava for 3 minutes.","Heat ghee, add jeera and chopped vegetables with turmeric. Cook until soft.","Add water, bring to a boil, then add the rava slowly while stirring.","Cover and cook on low for 8 minutes until soft.","Mash lightly and serve warm."],
+young:"Cook with extra water and mash peas lightly so nothing is whole.",
+older:"Leave peas whole only if they are soft and flattened. Serve with a spoon or fingers.",
+tip:"Add a squeeze of lime after cooking and offer a piece of fruit for vitamin C."},
+{id:"munagaku-annam",name:"Munagaku & Kandi Pappu Annam with Ghee",kind:"veg",slots:["lunch","dinner"],p:5.5,fe:2.2,f:3.2,time:30,
+sub:"Moringa leaves, a superfood for iron, protein and fiber",
+ing:[["Munagaku (moringa leaves), stripped",50,"g","G"],["Kandi pappu (toor dal)",50,"g","D"],["Rice",60,"g","D"],["Garlic cloves",2,"pc","G"],["Turmeric powder",0.25,"tsp","P"],["Jeera",0.5,"tsp","P"],["Ghee",3,"tsp","P"],["Water",500,"ml","X"]],
+steps:["Wash the moringa leaves and strip them from the stems.","Pressure cook dal, rice, turmeric and garlic for 4 whistles.","Add the leaves in the last 5 minutes of simmering, or cook them with the dal.","Mash everything well. Temper ghee with jeera and stir in.","Serve warm with a drizzle of ghee."],
+young:"Blend or mash very well so the leaves are fully integrated.",
+older:"Mash coarsely. Leaves can stay visible as soft green flecks.",
+tip:"Add a few drops of lime or a tomato slice. Moringa iron is non-heme, and vitamin C raises how much you absorb."},
+{id:"thotakura-khichdi",name:"Thotakura & Pesara Pappu Khichdi with Lemon",kind:"veg",slots:["lunch","dinner"],p:5,fe:2.4,f:3,time:30,
+sub:"Red amaranth with vitamin C to help absorption",
+ing:[["Thotakura (red amaranth leaves)",60,"g","G"],["Moong dal (pesara pappu)",50,"g","D"],["Rice",60,"g","D"],["Turmeric powder",0.25,"tsp","P"],["Jeera",0.5,"tsp","P"],["Ghee",3,"tsp","P"],["Lemon, a few drops",0.25,"pc","F"],["Water",500,"ml","X"]],
+steps:["Wash the leaves well and chop finely.","Cook rice, dal, turmeric and leaves together for 4 whistles.","Mash the khichdi until soft.","Temper ghee with jeera and stir in.","Cool to lukewarm, then add a few drops of lemon juice. Do not cook lemon."],
+young:"Blend or mash fully so stems are not noticeable.",
+older:"Mash coarsely and keep the khichdi soft and moist.",
+tip:"Adding the lemon off the heat keeps its vitamin C. Skip milk and curd with this meal."},
+{id:"soya-pulao",name:"Mild Soya Chunks & Mixed Veg Pulao",kind:"veg",slots:["lunch","dinner"],p:6,fe:1.6,f:3,time:30,
+sub:"Plant protein and fiber",
+ing:[["Soya chunks (meal maker), dry",25,"g","D"],["Rice",70,"g","D"],["Carrot",30,"g","G"],["Green peas",30,"g","G"],["French beans",30,"g","G"],["Jeera",0.5,"tsp","P"],["Turmeric powder",0.25,"tsp","P"],["Ghee",3,"tsp","P"],["Water",350,"ml","X"]],
+steps:["Boil the soya chunks in water for 10 minutes, drain and squeeze out the water, then mince finely.","Heat ghee, add jeera, vegetables and minced soya. Saute 2 minutes with turmeric.","Add the washed rice and 350 ml water.","Pressure cook for 3 whistles.","Mash lightly and serve warm."],
+young:"Mince the soya very fine or blend. Keep it moist.",
+older:"Chop into small crumbs. Serve soft and not chewy.",
+tip:"Soya is a common allergen. Introduce it alone first and offer it a few times a week, not daily. Add a vitamin C fruit."},
+{id:"gongura-dal",name:"Gongura Mild Dal Mash with Hand-Pounded Rice",kind:"veg",slots:["lunch","dinner"],p:4.5,fe:1.8,f:2.8,time:35,
+sub:"Naturally tangy sorrel with vitamin C and iron",
+ing:[["Gongura (sorrel leaves)",25,"g","G"],["Kandi pappu (toor dal)",50,"g","D"],["Hand-pounded rice",70,"g","D"],["Garlic cloves",2,"pc","G"],["Turmeric powder",0.25,"tsp","P"],["Jeera",0.5,"tsp","P"],["Ghee",3,"tsp","P"],["Water",500,"ml","X"]],
+steps:["Soak the hand-pounded rice for 30 minutes.","Cook dal, rice and turmeric for 5 whistles.","Blanch the gongura for 2 minutes and mash with the garlic.","Mix 1 tbsp of the gongura mash into the dal rice. Add more only if your toddler enjoys the tang.","Temper ghee with jeera, stir in, and serve."],
+young:"Use only a small amount of gongura because it is very sour. Mash the rice and dal very smooth.",
+older:"Add a little more gongura if accepted. Rice can be left slightly grainy.",
+tip:"Gongura is naturally rich in vitamin C, so it helps absorb the iron from the dal in the same bowl."},
+{id:"nuvvula-ladoo",name:"Nuvvula & Bellam Mini Ladoos",kind:"veg",slots:["evening","snack"],p:2.2,fe:1.6,f:1.8,time:15,
+sub:"Sesame and jaggery bites rich in iron, calcium and healthy fats",
+ing:[["Nuvvulu (sesame seeds, white or black)",30,"g","N"],["Bellam (jaggery), grated",20,"g","P"],["Ghee",1,"tsp","P"],["Cardamom powder",1,"pinch","P"]],
+steps:["Dry roast the sesame on low heat for 3 minutes until fragrant. Cool.","Grind to a fine powder. Whole seeds are harder to digest.","Warm the jaggery with 1 tbsp water until melted. Strain.","Mix the sesame powder, jaggery syrup, ghee and cardamom.","Shape 4 small ladoos while warm. Keep in a closed box for 2 days."],
+young:"Crumble over mashed banana or warm porridge instead of giving a hard ball. Hard round balls are a choking risk under 2.",
+older:"Offer 1 or 2 soft ladoos, seated. Cut each in half for younger children.",
+tip:"Sesame is a known allergen: introduce it carefully. Pair with a vitamin C fruit and keep jaggery sweets small and occasional."},
+{id:"sunnundalu",name:"Minapa Sunnundalu (Urad Dal & Jaggery Bites)",kind:"veg",slots:["evening","snack"],p:3,fe:1.4,f:1.5,time:25,
+sub:"Classic Andhra protein and iron booster",
+ing:[["Black gram dal (minapappu)",30,"g","D"],["Bellam (jaggery), grated",25,"g","P"],["Ghee",3,"tsp","P"],["Cardamom powder",1,"pinch","P"]],
+steps:["Dry roast the urad dal on low heat until golden and aromatic, about 8 minutes. Cool.","Grind to a very fine powder and sieve.","Melt the jaggery with 1 tbsp water, strain, and cool slightly.","Mix powder, jaggery, melted ghee and cardamom into a soft dough.","Shape 4 small balls. Serve fresh."],
+young:"Crumble into warm porridge or mashed fruit. Do not serve hard balls.",
+older:"Offer 1 or 2 small balls, seated. Keep them soft and slightly moist.",
+tip:"Pair with a piece of guava or sweet lime for vitamin C. Keep sweets small to protect appetite for meals."},
+{id:"ragi-java",name:"Ragi Java with Dates & Almond-Walnut Powder",kind:"veg",slots:["evening","breakfast"],p:3,fe:1.8,f:2.2,time:15,
+sub:"Iron, fiber and brain-friendly omega-3 fats",
+ing:[["Ragi flour",25,"g","D"],["Dates, seedless",3,"pc","F"],["Almonds",6,"pc","N"],["Walnuts",4,"pc","N"],["Water",300,"ml","X"]],
+steps:["Dry roast the almonds and walnuts lightly and grind to a fine powder.","Mix the ragi flour with 100 ml cold water into a smooth slurry.","Boil 200 ml water, pour in the slurry and stir for 6 to 8 minutes until glossy.","Blend the dates with a little water and stir in with 1 tbsp of the nut powder.","Cool to lukewarm and serve."],
+young:"Strain through a sieve for a smooth porridge. Use only powder, never whole or chopped nuts.",
+older:"Keep it smooth and use nut powder only, never pieces of nut.",
+tip:"Ragi has calcium and iron. Serve an hour away from milk and add a vitamin C fruit if you can. Introduce nuts one at a time."},
+{id:"senagalu-mash",name:"Steamed Senagalu & Sweet Potato Mash",kind:"veg",slots:["evening","dinner","snack"],p:4,fe:1.5,f:3.5,time:40,
+sub:"Black chickpeas for fiber and protein",
+ing:[["Senagalu (black chickpeas), soaked overnight",40,"g","D"],["Sweet potato",160,"g","G"],["Ghee",2,"tsp","P"],["Jeera powder",0.25,"tsp","P"],["Turmeric powder",0.25,"tsp","P"],["Lemon, a few drops",0.25,"pc","F"]],
+steps:["Pressure cook the soaked chickpeas for 6 to 7 whistles until completely soft.","Boil or steam the sweet potato and peel.","Mash the chickpeas and sweet potato together with ghee, jeera and turmeric.","Rub through a sieve if the skins are tough.","Cool and add a few drops of lemon juice."],
+young:"Blend or sieve so the chickpea skins are not left whole.",
+older:"Mash coarsely and make sure the chickpeas break easily when pressed.",
+tip:"High in fiber, so offer water in small sips alongside. Lemon at the end helps the iron."},
+{id:"korralu-pongal",name:"Korralu & Moong Dal Vegetable Pongal",kind:"veg",slots:["dinner","lunch","breakfast"],p:4.5,fe:1.2,f:3.2,time:30,
+sub:"Foxtail millet pongal, easy on little tummies",
+ing:[["Korralu (foxtail millet)",50,"g","D"],["Moong dal",30,"g","D"],["Carrot",30,"g","G"],["French beans",30,"g","G"],["Ghee",3,"tsp","P"],["Jeera",0.5,"tsp","P"],["Black pepper powder",1,"pinch","P"],["Water",450,"ml","X"]],
+steps:["Rinse the millet and dal and soak for 20 minutes.","Heat 1 tsp ghee, add jeera and the vegetables. Saute 2 minutes.","Add millet, dal and 450 ml water. Pressure cook for 4 whistles.","Mash to a soft porridge texture with the remaining ghee and a tiny pinch of pepper.","Serve warm."],
+young:"Mash very well and loosen with a little warm water.",
+older:"Mash lightly and serve with a spoon.",
+tip:"Add a squeeze of lime once cooled and keep milk an hour or more away."},
+{id:"godhuma-khichdi",name:"Godhuma Rava & Minced Chicken Khichdi",kind:"chicken",slots:["dinner","lunch"],p:6.5,fe:1.5,f:2.9,time:30,
+sub:"Broken wheat khichdi with minced chicken. For a vegetarian version, skip the chicken and add extra dal.",
+ing:[["Godhuma rava (broken wheat)",50,"g","D"],["Moong dal",30,"g","D"],["Minced chicken",70,"g","C"],["Carrot",30,"g","G"],["Green peas",30,"g","G"],["Ghee",3,"tsp","P"],["Jeera",0.5,"tsp","P"],["Turmeric powder",0.25,"tsp","P"],["Water",450,"ml","X"]],
+steps:["Rinse the rava and dal together.","Heat 1 tsp ghee, add jeera and chicken mince. Cook for 3 minutes.","Add vegetables, turmeric, rava, dal and 450 ml water.","Pressure cook for 4 whistles.","Mash gently and stir in the remaining ghee."],
+young:"Blend a few pulses so the mince and peas are very fine.",
+older:"Leave small soft crumbs of chicken and flattened peas.",
+tip:"A great fiber and iron dinner. Serve about 90 minutes before bed so digestion is not rushed."},
+{id:"jowar-roti-dal",name:"Soft Jowar Roti in Warm Palakura Dal",kind:"veg",slots:["dinner","lunch"],p:4.2,fe:1.7,f:3.3,time:35,
+sub:"Jonna roti soaked in spinach dal. A mild chicken gravy also works.",
+ing:[["Jowar (jonna) flour",50,"g","D"],["Palakura (spinach)",40,"g","G"],["Kandi pappu (toor dal)",40,"g","D"],["Garlic cloves",2,"pc","G"],["Turmeric powder",0.25,"tsp","P"],["Jeera",0.5,"tsp","P"],["Ghee",3,"tsp","P"],["Water",400,"ml","X"]],
+steps:["Make a soft dough with jowar flour and hot water. Rest 10 minutes.","Roll 2 thin rotis and cook on a hot tawa with a little ghee until soft and cooked through.","Pressure cook the dal, spinach, garlic and turmeric for 4 whistles. Mash.","Temper ghee with jeera and add to the dal.","Tear the rotis into small pieces and soak in warm dal for 3 minutes."],
+young:"Soak the roti pieces until very soft or mash with the dal.",
+older:"Tear into small soft pieces. The roti should be fully soaked.",
+tip:"Add a few drops of lime to the dal after cooking. Jowar has fiber and iron, and the lime helps absorption."},
+{id:"atukula-sprouts",name:"Atukula & Mixed Sprouts Khichdi",kind:"veg",slots:["dinner","breakfast"],p:4.5,fe:1.9,f:2.6,time:25,
+sub:"Thick red poha with sprouts for iron and protein",
+ing:[["Atukulu (thick red poha)",50,"g","D"],["Mixed sprouts (moong, horse gram)",50,"g","D"],["Carrot",30,"g","G"],["Green peas",30,"g","G"],["Ghee",3,"tsp","P"],["Jeera",0.5,"tsp","P"],["Turmeric powder",0.25,"tsp","P"],["Lemon, a few drops",0.25,"pc","F"],["Water",300,"ml","X"]],
+steps:["Rinse the poha briefly and soak 10 minutes in a little water.","Steam or boil the sprouts and vegetables until very soft, about 10 minutes.","Heat ghee, add jeera and turmeric, then the cooked vegetables and sprouts.","Add the poha and 100 ml water. Cook covered for 4 minutes.","Mash lightly. Add a few drops of lemon off the heat."],
+young:"Mash or blend so sprouts and peas are not whole.",
+older:"Mash coarsely and make sure sprouts are completely soft.",
+tip:"Always cook sprouts fully for toddlers. The lemon adds vitamin C to boost absorption."},
+{id:"guava-fruit",name:"Jama Pandu & Sweet Lime Fruit Plate",kind:"veg",slots:["snack","evening"],p:0.8,fe:0.3,f:3,time:5,
+sub:"Vitamin C and fiber snack",
+ing:[["Ripe guava (jama pandu)",120,"g","F"],["Sweet lime (mosambi) segments",4,"pc","F"]],
+steps:["Wash the guava and cut it in half.","Scoop out the hard seeds and discard.","Grate or thinly slice the guava flesh.","Peel the sweet lime segments, removing the pith and seeds, and cut into pieces.","Serve fresh, not chilled."],
+young:"Mash or grate the guava to a smooth pulp and remove all seeds. Cut sweet lime into tiny pieces.",
+older:"Serve thin guava slices and sweet lime pieces without seeds, seated.",
+tip:"Offer this 30 to 60 minutes after an iron-rich meal or alongside it. Vitamin C makes plant iron easier to absorb."},
+{id:"papaya-banana",name:"Papaya & Chakkarakeli Banana Bowl",kind:"veg",slots:["snack","evening"],p:0.8,fe:0.4,f:2.4,time:5,
+sub:"Gentle fiber for happy tummies",
+ing:[["Ripe papaya",100,"g","F"],["Chakkarakeli banana",1,"pc","F"],["Lemon, a few drops",0.25,"pc","F"]],
+steps:["Peel the ripe papaya and remove all black seeds.","Peel the banana.","Mash both together with a fork.","Add a few drops of lemon juice.","Serve fresh."],
+young:"Mash to a smooth pulp. Use only fully ripe papaya.",
+older:"Serve as soft small pieces or a rough mash.",
+tip:"Ripe papaya and banana help regular stools. Pair with water, not milk, for better iron absorption at the next meal."},
+{id:"egg-bhurji-roti",name:"Soft Egg Bhurji & Ragi Roti Fingers",kind:"egg",slots:["breakfast","dinner"],p:6,fe:1.7,f:2.4,time:25,
+sub:"Egg and ragi breakfast with finger food",
+ing:[["Eggs",1,"pc","C"],["Tomato, finely chopped",30,"g","G"],["Palakura (spinach), chopped",30,"g","G"],["Ragi flour",40,"g","D"],["Ghee",3,"tsp","P"],["Jeera",0.25,"tsp","P"],["Turmeric powder",0.25,"tsp","P"]],
+steps:["Make a soft dough with ragi flour and hot water. Rest 10 minutes.","Roll 2 thin rotis and cook on a hot tawa with a little ghee until cooked through.","Heat ghee, add jeera, tomato, spinach and turmeric. Cook until soft.","Pour in the beaten egg and scramble until fully set and not runny.","Cut rotis into strips and serve with the bhurji."],
+young:"Mash the bhurji and soften the roti by dipping in ghee or dal. Cut into tiny pieces.",
+older:"Serve the roti as finger strips and the bhurji in a soft scoop.",
+tip:"Tomato adds vitamin C. Serve breakfast an hour or more after milk."}
+];
+const RB=Object.fromEntries(R.map(r=>[r.id,r]));
+const DEFAULT_PLAN=[
+{breakfast:"pesara-attu",snack:"guava-fruit",lunch:"kodi-khichdi",evening:"nuvvula-ladoo",dinner:"korralu-pongal"},
+{breakfast:"egg-uttapam",snack:"papaya-banana",lunch:"munagaku-annam",evening:"sunnundalu",dinner:"atukula-sprouts"},
+{breakfast:"ragi-oats-idli",snack:"guava-fruit",lunch:"keema-palak-pulao",evening:"ragi-java",dinner:"jowar-roti-dal"},
+{breakfast:"egg-bhurji-roti",snack:"papaya-banana",lunch:"thotakura-khichdi",evening:"senagalu-mash",dinner:"soya-pulao"},
+{breakfast:"jowar-upma",snack:"guava-fruit",lunch:"gongura-dal",evening:"nuvvula-ladoo",dinner:"godhuma-khichdi"},
+{breakfast:"pesara-attu",snack:"papaya-banana",lunch:"egg-dal-rice",evening:"sunnundalu",dinner:"atukula-sprouts"},
+{breakfast:"ragi-oats-idli",snack:"guava-fruit",lunch:"thotakura-khichdi",evening:"ragi-java",dinner:"jowar-roti-dal"}];
+
+const S={age:"18",day:0,wake:390,feeds:2,plan:JSON.parse(JSON.stringify(DEFAULT_PLAN)),filter:"all",meal:"all",q:"",tip:0,modal:null,chat:[],drawer:false,groceryOpen:false,checked:{}};
+try{const o=JSON.parse(localStorage.getItem("bp-state")||"null");if(o){if(AGES[o.age])S.age=o.age;if(Number.isInteger(o.day)&&o.day>=0&&o.day<7)S.day=o.day;if(o.wake>=330&&o.wake<=480)S.wake=o.wake;if([0,1,2].includes(o.feeds))S.feeds=o.feeds;
+if(Array.isArray(o.plan)&&o.plan.length===7&&o.plan.every(d=>SLOTS.every(([k])=>RB[d&&d[k]])))S.plan=o.plan}}catch(e){}
+const save=()=>{try{localStorage.setItem("bp-state",JSON.stringify({age:S.age,day:S.day,wake:S.wake,feeds:S.feeds,plan:S.plan}))}catch(e){}};
+const A=()=>AGES[S.age];
+const fmt=m=>{m=((Math.round(m)%1440)+1440)%1440;const h=Math.floor(m/60),mm=m%60;return `${h%12||12}:${String(mm).padStart(2,"0")} ${h>=12?"PM":"AM"}`};
+const fdur=m=>{const h=Math.floor(m/60),r=m%60;return h?(r?`${h} h ${r} min`:`${h} h`):`${r} min`};
+const bdg=(r,sc=1)=>`<span class="bd p num">P ${+(r.p*sc).toFixed(1)}<small>g</small></span><span class="bd fe num">Fe ${+(r.fe*sc).toFixed(1)}<small>mg</small></span><span class="bd f num">Fiber ${+(r.f*sc).toFixed(1)}<small>g</small></span>`;
+function toast(t){const e=$("#toast");e.innerHTML=`<div class="toast" role="status">${esc(t)}</div>`;clearTimeout(toast.t);toast.t=setTimeout(()=>e.innerHTML="",2400)}
+
+function totals(d){const sc=A().scale;let p=0,fe=0,f=0;SLOTS.forEach(([k])=>{const r=RB[S.plan[d][k]];p+=r.p*sc;fe+=r.fe*sc;f+=r.f*sc});return{p,fe,f}}
+const TIPS=[
+"Heme iron in chicken is absorbed much more readily than iron from plants. Eggs add protein and some iron, but egg iron is absorbed less well, so pair eggs with a vitamin C food.",
+"Pair dals and greens such as palakura, thotakura and munagaku with lemon, tomato or guava. Vitamin C can increase absorption of plant iron by two to three times.",
+"Calcium competes with iron. Keep milk feeds at least an hour away from iron-rich meals and skip milk, curd and tea with lunch.",
+"Chicken served in the same meal as dal or greens helps your toddler absorb more of the plant iron too.",
+"Cooking in a cast-iron kadai now and then adds a little iron, especially with tomato or tamarind.",
+"Ragi, sesame and jaggery add iron, but they absorb best when a vitamin C fruit is eaten within the same hour."];
+
+function renderHeader(){
+$("#agesel").innerHTML=Object.entries(AGES).map(([k,a])=>`<button data-act="setAge" data-v="${k}" aria-pressed="${k===S.age}">${a.label}</button>`).join("");
+$("#fab").innerHTML=ic("spark",24);
+$("#tex").innerHTML=`<div class="texture rise"><b>Textures for ${A().label}:</b> ${A().tex}</div>`}
+function meter(label,unit,v,t,color){const pct=Math.round(v/t*100),ok=pct>=100;
+return `<div class="meter"><div class="mh"><span class="ml">${label}</span><span class="mv num">${v.toFixed(1)} <small>/ ${t} ${unit}</small></span></div><div class="bar" role="progressbar" aria-label="${label}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.min(pct,100)}"><i style="width:${Math.min(100,pct)}%;background:${color}"></i></div><div class="mf"><span class="num">${pct}% of daily goal</span><span class="${ok?"ok":"low"}">${ok?"Goal met":(t-v).toFixed(1)+" "+unit+" to go"}</span></div></div>`}
+function bestSwap(tot){const a=A(),gaps=[["p",tot.p/a.p,"protein","g"],["fe",tot.fe/a.fe,"iron","mg"],["f",tot.f/a.f,"fiber","g"]].filter(g=>g[1]<1).sort((x,y)=>x[1]-y[1]);
+if(!gaps.length)return null;const m=gaps[0][0];let best=null;
+SLOTS.forEach(([k,lab])=>{const cur=RB[S.plan[S.day][k]];R.filter(r=>r.slots.includes(k)&&r.id!==cur.id).forEach(r=>{const g=(r[m]-cur[m])*a.scale;if(g>0&&(!best||g>best.g))best={k,lab,r,g,name:gaps[0][2],unit:gaps[0][3]}})});return best}
+function renderMeter(){const a=A(),t=totals(S.day),sw=bestSwap(t);
+$("#meter").innerHTML=`<span class="eye">Today at a glance</span><h2>Daily nutrient <em>tracker</em></h2><p class="lead">See how ${DAYS[S.day]}'s meals add up against the daily goals for ${a.label}. Swap any meal from the recipe library or the weekly planner and the bars update.</p>
+<div class="days" role="group" aria-label="Plan day">${DAYS.map((d,i)=>`<button data-act="setDay" data-v="${i}" aria-pressed="${i===S.day}">${d.slice(0,3)}</button>`).join("")}</div>
+<div class="card meters rise">${meter("Protein","g",t.p,a.p,"var(--crimson)")}${meter("Iron","mg",t.fe,a.fe,"var(--emerald)")}${meter("Dietary fiber","g",t.f,a.f,"var(--fiber)")}</div>
+<p class="note card" style="border-top:0;border-radius:0 0 18px 18px;margin-top:-10px;padding-top:14px">Meals only. Portions are scaled to age (×${a.scale}). Milk feeds add roughly 3 to 4 g of protein each and almost no iron, so they are not counted.</p>
+${sw?`<div class="swap"><span>${ic("spark",16)} <b>${sw.name[0].toUpperCase()+sw.name.slice(1)} is the furthest from goal.</b> Swap ${sw.lab.toLowerCase()} to ${esc(sw.r.name)} for about +${sw.g.toFixed(1)} ${sw.unit}.</span><button class="btn" data-act="applySwap" data-slot="${sw.k}" data-id="${sw.r.id}">Apply swap</button></div>`:`<div class="swap" style="background:var(--em-t);color:var(--olive-d)">All three goals are met for ${DAYS[S.day]}.</div>`}
+<div class="tip">${ic("bulb",22)}<div><h3>Iron-Absorption Booster Tip</h3><p>${TIPS[S.tip%TIPS.length]}</p><button data-act="nextTip">Next tip</button></div></div>`}
+
+function blocks(){const a=A(),w=S.wake;const L=[
+{id:"wake",off:0,dur:30,type:"milk",title:"Wake-up & morning milk feed",desc:"Gentle wake-up, a milk feed and a few minutes of morning sunlight. Finish milk at least an hour before breakfast so calcium does not block breakfast iron."},
+{id:"breakfast",off:90,dur:30,type:"meal",slot:"breakfast",title:"High-protein & fiber breakfast",desc:"Protein, fiber and iron to start the day. Add a vitamin C fruit piece when you can."},
+{id:"snack",off:240,dur:30,type:"snack",slot:"snack",title:"Vitamin C & fiber mid-morning snack",desc:"Local fruit such as guava, papaya, sweet lime or chakkarakeli banana."},
+{id:"lunch",off:360,dur:45,type:"meal",slot:"lunch",title:"Iron & protein power lunch",desc:"The main iron meal of the day. No milk, curd or tea with it."},
+{id:"nap",off:420,dur:a.nap,type:"sleep",title:"Afternoon nap",desc:`Structured daytime sleep of about ${fdur(a.nap)}. Dim the room and keep the same wind-down each day.`},
+{id:"evening",off:570,dur:30,type:"snack",slot:"evening",title:"Iron & protein evening snack",desc:"A small iron and protein top-up. Keep it modest so dinner is still eaten."},
+{id:"dinner",off:750,dur:30,type:"meal",slot:"dinner",title:"High-fiber, easy-digest dinner",desc:"Soft, easy to digest and about 90 minutes before the bedtime routine."},
+{id:"bed",off:840,dur:30,type:"sleep",night:true,title:"Bedtime routine & night sleep begins",desc:"Warm bath, storytime and dim lights. Night sleep starts."},
+{id:"feed1",off:960,dur:30,type:"milk",night:true,title:"Dream feed / night milk feed #1",desc:"Calm and low-light, without fully waking your toddler."},
+{id:"feed2",off:1230,dur:30,type:"milk",night:true,title:"Early morning milk feed #2",desc:"Quiet feed in the dark. Keep it short and skip the lights."}];
+return L.filter(b=>!(b.id==="feed2"&&S.feeds<2)&&!(b.id==="feed1"&&S.feeds<1)).map(b=>({...b,start:w+b.off,end:w+b.off+b.dur}))}
+const TC={meal:"var(--olive)",snack:"var(--snack)",sleep:"var(--indigo)",milk:"var(--milk)"},TL={meal:"Meal",snack:"Snack",sleep:"Sleep",milk:"Milk feed"};
+function spacing(){const bl=blocks(),fd=bl.filter(b=>b.type==="milk"),ex=[...fd,{start:S.wake+1440,end:S.wake+1470}],ms=bl.filter(b=>b.type==="meal"||b.slot==="evening");let min=1e9,who="";
+ms.forEach(m=>fd.concat([{start:S.wake+1440,end:S.wake+1470}]).forEach(f=>{const g=f.end<=m.start?m.start-f.end:(m.end<=f.start?f.start-m.end:0);if(g<min){min=g;who=m.title}}));
+const lunch=bl.find(b=>b.id==="lunch"),prev=lunch.start-(S.wake+30),next=(fd.filter(f=>f.start>=lunch.end)[0]||{start:S.wake+1440}).start-lunch.end;
+return `<div class="chk">Closest milk-to-meal gap: <b class="num">${fdur(min)}</b>. ${min>=60?"Calcium and iron stay apart.":"Move a feed or meal to keep at least 60 minutes between them."}</div><div class="chk">Lunch sits <b class="num">${fdur(prev)}</b> after the last milk and <b class="num">${fdur(next)}</b> before the next.</div>`}
+function renderTimetable(){const bl=blocks(),W=S.wake,a=A();
+const seg=[{s:870,e:1440,c:"var(--indigo)"},...bl.filter(b=>b.type!=="sleep"||b.id==="nap").map(b=>({s:b.off,e:b.off+b.dur,c:TC[b.type]}))];
+const ticks=[0,240,480,720,960,1200,1440].map(o=>`<span style="left:${o/14.4}%">${fmt(W+o).replace(":00","")}</span>`).join("");
+$("#tt-body").innerHTML=`<div class="strip" aria-hidden="true">${seg.map(g=>`<i style="left:${g.s/14.4}%;width:${(g.e-g.s)/14.4}%;background:${g.c}"></i>`).join("")}</div><div class="ticks" aria-hidden="true">${ticks}</div>
+<div class="legend"><span><b style="background:var(--olive)"></b>Meals</span><span><b style="background:var(--snack)"></b>Nutrient snacks</span><span><b style="background:var(--indigo)"></b>Naps &amp; night sleep</span><span><b style="background:var(--milk)"></b>Milk feeds</span></div>
+<div class="checks">${spacing()}</div>
+<ol class="tl">${bl.map(b=>{const r=b.slot?RB[S.plan[S.day][b.slot]]:null;
+return `<li><div class="tm num">${fmt(b.start)}<br>to ${fmt(b.end)}</div><div class="blk t-${b.type}${b.night?" night":""}"><span class="tag">${TL[b.type]}${b.night&&b.type==="milk"?" · night":""}</span><h3>${b.title}</h3><p>${b.desc}</p>${r?`<button class="rbtn" data-act="openRecipe" data-id="${r.id}" data-day="${S.day}" data-slot="${b.slot}"><span class="kind k-${r.kind}">${KIND[r.kind]}</span><b>${esc(r.name)}</b>${bdg(r,a.scale)}</button>`:""}</div></li>`}).join("")}
+<li><div class="tm num">${fmt(W+1440)}</div><div class="blk t-milk"><span class="tag">Next morning</span><h3>Wake-up again</h3><p>The cycle repeats at the same time so the body clock stays steady.</p></div></li></ol>`;
+$("#wk-lab").textContent=fmt(W);
+$("#tt-feeds").innerHTML=[[2,"2 night feeds"],[1,"1 night feed"],[0,"None"]].map(([v,l])=>`<button data-act="setFeeds" data-v="${v}" aria-pressed="${S.feeds===v}">${l}</button>`).join("");
+$("#tt-note").textContent=S.age==="24"?"At 2 to 3 years most toddlers sleep through without milk. Talk to your pediatrician before dropping night feeds.":S.feeds===0?"No night feeds. Make sure dinner and the evening snack are filling.":"";
+}
+function initTimetable(){$("#timetable").innerHTML=`<span class="eye">Wake-up to wake-up</span><h2>24 hours, <em>planned</em></h2><p class="lead">From wake-up to the next morning, color-coded by meals, snacks, sleep and milk. Meals follow the plan for <b id="tt-day">${DAYS[S.day]}</b>. Tap a meal for the recipe.</p>
+<div class="card ttbox rise"><div class="ctrls"><div class="ctrl"><label for="wake">Auto-adjust wake time: <b class="num" id="wk-lab"></b></label><input type="range" id="wake" min="330" max="480" step="15" value="${S.wake}"></div>
+<div class="ctrl"><span class="lab">Night milk feeds</span><div class="seg sm" id="tt-feeds"></div></div><button class="btn alt" data-act="chart">${ic("copy",16)} Print / Save Daily Chart</button></div><p class="note" id="tt-note" style="padding:0 0 10px"></p><div id="tt-body"></div></div>`}
+
+const FILT=[["all","All"],["chicken","Chicken & Non-Veg"],["egg","Egg"],["veg","Vegetarian"],["hp","High Protein"],["iron","Iron-Rich"],["fiber","High Fiber"]];
+const fpass=(r,f)=>f==="all"||r.kind===f||(f==="hp"&&r.p>=5.5)||(f==="iron"&&r.fe>=1.8)||(f==="fiber"&&r.f>=3);
+function initRecipes(){$("#recipes").innerHTML=`<span class="eye">24 toddler-safe recipes</span><h2>Recipes from <em>Guntur kitchens</em></h2><p class="lead">24 home-style recipes made with local produce. Every recipe is toddler-safe: boneless skinless chicken, no Guntur red chili powder, only mild turmeric, jeera, garlic and a pinch of pepper, and no salt under 2 years. Values are per small toddler serving.</p>
+<div class="filters"><input id="rq" type="search" placeholder="Search recipes or ingredients" aria-label="Search recipes"><select id="rm" aria-label="Meal type"><option value="all">All meals</option>${SLOTS.map(([k,l])=>`<option value="${k}">${l}</option>`).join("")}</select></div>
+<div class="filters" id="rf" role="group" aria-label="Diet and nutrient filter"></div><div class="grid" id="rg"></div>`}
+function renderRecipes(){$("#rf").innerHTML=FILT.map(([k,l])=>`<button class="chip" data-act="filter" data-v="${k}" aria-pressed="${S.filter===k}">${l}</button>`).join("");
+const q=S.q.trim().toLowerCase();
+const L=R.filter(r=>fpass(r,S.filter)&&(S.meal==="all"||r.slots.includes(S.meal))&&(!q||(r.name+" "+r.sub+" "+r.ing.map(i=>i[0]).join(" ")).toLowerCase().includes(q)));
+$("#rg").innerHTML=L.length?L.map(r=>`<button class="card rc rise" data-act="openRecipe" data-id="${r.id}"><div class="meta"><span class="kind k-${r.kind}">${KIND[r.kind]}</span><span class="num">${ic("clock",13)} ${r.time} min</span><span>${r.slots.map(s=>SLOTS.find(x=>x[0]===s)[1]).join(", ")}</span></div><h3>${esc(r.name)}</h3><div style="font-size:.84rem;color:var(--muted)">${esc(r.sub)}</div><div class="bds">${bdg(r)}</div></button>`).join(""):`<div class="empty card" style="grid-column:1/-1">No recipes match. Try another filter or search.</div>`}
+
+function modalRecipe(m){const r=RB[m.id],a=A();const mini=(l,v,t,c)=>`<div><div class="l"><span>${l}</span><span class="num">${v} / ${t}</span></div><div class="bar"><i style="width:${Math.min(100,v/t*100)}%;background:${c}"></i></div></div>`;
+const dsel=m.day==null?S.day:m.day;
+return `<div class="scrim" data-act="closeModal" data-scrim="1"><div class="modal" role="dialog" aria-modal="true" aria-label="${esc(r.name)}"><button class="x" data-act="closeModal" aria-label="Close">${ic("x",18)}</button>
+<span class="kind k-${r.kind}">${KIND[r.kind]}</span><h2 style="margin-top:8px">${esc(r.name)}</h2><p style="margin:6px 0 10px;color:var(--muted)">${esc(r.sub)}</p>
+<div style="display:flex;gap:6px;flex-wrap:wrap">${bdg(r)}<span class="bd num" style="background:#F1E9DC">${ic("clock",12)} ${r.time} min</span><span class="bd" style="background:#F1E9DC">Makes 2 servings</span></div>
+<div class="mgrid"><div><h4>Per serving vs daily goal (${a.label})</h4><div class="mini">${mini("Protein",r.p,a.p+" g","var(--crimson)")}${mini("Iron",r.fe,a.fe+" mg","var(--emerald)")}${mini("Fiber",r.f,a.f+" g","var(--fiber)")}</div>
+<h4>Ingredients for one batch</h4><ul class="ing">${r.ing.map(i=>`<li><span>${esc(i[0])}</span><span class="num">${i[1]} ${i[2]}</span></li>`).join("")}</ul></div>
+<div><h4>Method</h4><ol>${r.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol></div></div>
+<h4 style="margin-top:20px">Toddler texture &amp; safety note</h4><div class="safety"><div class="${a.young?"on":""}"><b>1 year (12–23 months)</b>${esc(r.young)}</div><div class="${a.young?"":"on"}"><b>2.5 years (2–3 years)</b>${esc(r.older)}</div></div>
+<div class="callout c-warn"><b>Spice &amp; salt:</b> no Guntur red chili powder. Use only mild turmeric, jeera, garlic and a pinch of black pepper. No salt under 2 years, and only a tiny pinch after. Cook all chicken and eggs fully, and serve warm, never hot.</div>
+<div class="callout c-abs"><b>Absorption tip:</b> ${esc(r.tip)}</div>
+<h4>Add to plan</h4><div class="addrow"><select id="mdl-day" aria-label="Day">${DAYS.map((d,i)=>`<option value="${i}"${i===dsel?" selected":""}>${d}</option>`).join("")}</select>${r.slots.map(s=>`<button class="btn${m.slot===s?"":" alt"}" data-act="assign" data-id="${r.id}" data-slot="${s}">${SLOTS.find(x=>x[0]===s)[1]}</button>`).join("")}</div></div></div>`}
+function chartText(){const bl=blocks();return `BalaPoshana AI daily chart (${A().label}, ${DAYS[S.day]})\n\n`+bl.map(b=>`${fmt(b.start)} - ${fmt(b.end)}  ${b.title}${b.slot?": "+RB[S.plan[S.day][b.slot]].name:""}`).join("\n")+`\n${fmt(S.wake+1440)}  Wake-up again`}
+function renderModal(){const m=S.modal,e=$("#mroot");if(!m){e.innerHTML="";return}
+if(m.type==="recipe")e.innerHTML=modalRecipe(m);
+else e.innerHTML=`<div class="scrim" data-act="closeModal" data-scrim="1"><div class="modal" role="dialog" aria-modal="true" aria-label="Daily chart"><button class="x" data-act="closeModal" aria-label="Close">${ic("x",18)}</button><h2>Daily chart</h2><p style="color:var(--muted);margin:6px 0 0">Copy this chart to paste into a note or message. Printing is not available inside this preview, so use your browser's print command if you open the page elsewhere.</p><textarea class="sheet" id="sheet-text" readonly>${esc(chartText())}</textarea><div class="addrow"><button class="btn" data-act="copyText" data-v="chart">${ic("copy",16)} Copy chart</button></div></div></div>`;
+const c=e.querySelector(".x");if(c)c.focus()}
+
+function counts(){let c={chicken:0,egg:0,veg:0};S.plan.forEach(d=>SLOTS.forEach(([k])=>c[RB[d[k]].kind]++));return c}
+function renderWeek(){const a=A(),c=counts();
+$("#wk-body").innerHTML=`<div class="wsum"><span class="kind k-chicken">Chicken meals: ${c.chicken}${c.chicken>=2&&c.chicken<=3?" (on target)":" (aim for 2–3)"}</span><span class="kind k-egg">Egg meals: ${c.egg}</span><span class="kind k-veg">Vegetarian: ${c.veg}</span></div>
+<div class="wks"><table class="wk"><thead><tr><th>Day</th>${SLOTS.map(s=>`<th>${s[1]}</th>`).join("")}<th>Day total</th></tr></thead><tbody>${DAYS.map((d,i)=>{const t=totals(i);return `<tr><td><button class="dayb" data-act="setDay" data-v="${i}" aria-pressed="${i===S.day}">${d}</button></td>${SLOTS.map(([k])=>{const r=RB[S.plan[i][k]];return `<td><button class="cell ${r.kind}" data-act="openRecipe" data-id="${r.id}" data-day="${i}" data-slot="${k}">${esc(r.name)}</button></td>`}).join("")}<td class="dt num"><span style="color:var(--crimson)">P ${t.p.toFixed(1)}g</span><br><span style="color:var(--emerald)">Fe ${t.fe.toFixed(1)}mg</span><br><span style="color:#3f6212">F ${t.f.toFixed(1)}g</span></td></tr>`}).join("")}</tbody></table></div>`;
+$("#gr").innerHTML=S.groceryOpen?groceryHTML():""}
+function initWeek(){$("#week").innerHTML=`<span class="eye">Monday to Sunday</span><h2>The week, <em>sorted</em></h2><p class="lead">A balanced Monday to Sunday chart: chicken two to three times a week, eggs, and iron and fiber-rich vegetarian meals. Tap any meal to swap it. Day totals use the portion size for your selected age.</p><div id="wk-body"></div><div style="margin-top:14px"><button class="btn" data-act="grocery">${ic("cart",16)} Generate Weekly Grocery List</button></div><div id="gr"></div>`}
+function groceryData(){const m={};S.plan.forEach(d=>SLOTS.forEach(([k])=>RB[d[k]].ing.forEach(([n,q,u,c])=>{if(c==="X")return;const key=c+"|"+n+"|"+u;(m[key]=m[key]||{n,u,c,q:0,uses:0});m[key].q+=q;m[key].uses++})));return m}
+function qty(q,u){if(u==="g")return q>=1000?(q/1000).toFixed(2).replace(/0$/,"")+" kg":Math.ceil(q/5)*5+" g";if(u==="ml")return Math.ceil(q/5)*5+" ml";const v=Math.ceil(q*4)/4;return v+" "+u}
+function groceryHTML(){const g=Object.values(groceryData());
+return `<div class="card grocery rise"><h3 style="font-size:1.1rem;margin-bottom:4px">Weekly grocery list</h3><p style="margin:0 0 14px;color:var(--muted);font-size:.84rem">Quantities are totals for one batch of each planned recipe (2 toddler servings per batch). Buy a little extra for family meals and check items off as you shop.</p><div class="gg">${CATS.map(([c,l])=>{const it=g.filter(x=>x.c===c).sort((x,y)=>x.n.localeCompare(y.n));return it.length?`<div><h3>${l}</h3>${it.map(x=>{const id=c+x.n;return `<label><input type="checkbox" data-id="${esc(id)}"${S.checked[id]?" checked":""}><span>${esc(x.n)}${x.uses>1?` <small style="color:var(--muted)">(${x.uses} recipes)</small>`:""}</span><span class="q num">${qty(x.q,x.u)}</span></label>`}).join("")}</div>`:""}).join("")}</div><div class="addrow"><button class="btn alt" data-act="copyText" data-v="grocery">${ic("copy",16)} Copy list</button></div></div>`}
+function groceryText(){const g=Object.values(groceryData());return "Weekly grocery list\n\n"+CATS.map(([c,l])=>{const it=g.filter(x=>x.c===c);return it.length?l+"\n"+it.map(x=>`- ${x.n}: ${qty(x.q,x.u)}`).join("\n"):""}).filter(Boolean).join("\n\n")}
+
+/* Assistant provider. The local engine below needs no API key. To use Claude, replace Assistant.ask with a call to your own server
+   (which uses @anthropic-ai/sdk and keeps the key private) and return {html, ids, actions}. */
+const QUICK=["Give me toddler-safe Andhra chicken recipes for iron and weight gain","How should I space milk feeds so they don't block iron absorption?","Give me high-fiber Andhra recipes to relieve toddler constipation","How do I prepare chicken safely for a 14-month-old vs. a 2.5-year-old?","How do I transition from 2 night milk feeds to 1?"];
+const ul=a=>"<ul>"+a.map(x=>`<li>${x}</li>`).join("")+"</ul>";
+const topR=(f,k,n)=>R.filter(f).sort((x,y)=>y[k]-x[k]).slice(0,n).map(r=>r.id);
+function localEngine(q){const s=q.toLowerCase(),a=A();let h,ids=[],ac=[];
+if(/night.*(feed|milk)|wean|transition|drop.*feed/.test(s)){
+h=`<p>Go slowly and change one thing at a time. A common approach:</p>${ul(["Check readiness: three meals and two snacks are eaten well, and weight gain is steady.","Make dinner (about 7:00 PM) and the bedtime routine reliable so your toddler goes to bed full.","Pick the feed your toddler takes least at, or the dream feed, to drop first.","Shrink that feed gradually: about 30 ml less, or 1 to 2 minutes shorter, every 2 or 3 nights, until it is a few sips.","Replace it with comfort: a back rub, a few sips of water and a short repeated phrase in the dark.","Expect one to two weeks of fussing. Pause during illness or teething and try again."])}<p>Check with your pediatrician if your toddler is under 18 months, is breastfed on demand, or has weight concerns.</p>`;
+ac=[{l:"Show the 1-night-feed schedule",a:"showFeeds",v:1}]}
+else if(/(space|spacing|gap).*(milk|feed)|milk.*(iron|absorb|block)|calcium/.test(s)){
+h=`<p>Calcium in milk competes with iron for absorption, so timing matters more than quantity.</p>${ul(["Finish milk at least 60 minutes before an iron-rich meal. The default 6:30 AM feed and 8:00 AM breakfast gives exactly that.","Do not serve milk, curd, buttermilk or tea with lunch. Offer water in small sips.","Keep the total milk (including curd and paneer) to about 400 to 500 ml a day. Much more can crowd out iron-rich food.","Put vitamin C fruit (guava, sweet lime, tomato) with iron meals, not milk.","Night feeds are fine for iron because they sit far from meals. The timetable shows your exact gaps."])}`;ac=[{l:"Go to timetable",a:"go",v:"timetable"}]}
+else if(/constipat|stool|poop|fib(er|re)|gut|tummy/.test(s)){ids=topR(r=>r.f>=2.8,"f",4);
+h=`<p>Fiber works best together with fluids and movement. These Andhra recipes are highest in fiber:</p>${ul(["Add ripe papaya, guava (seeds removed) and chakkarakeli banana as snacks.","Use ragi, jowar, foxtail millet, sprouted moong and black chickpeas in place of polished rice only.","Add 1 tsp ghee per meal and offer water in small sips throughout the day.","Limit very large milk volumes, which can fill little tummies and displace fiber."])}<p><b>See your pediatrician</b> if there is blood in the stool, severe belly pain, repeated vomiting, poor weight gain, or constipation that lasts more than 2 weeks. Do not give laxatives or isabgol without advice.</p>`}
+else if(/prepar|shred|mince|texture|safely|\bcut\b|chok/.test(s)&&/chicken|kodi/.test(s)){ids=["kodi-khichdi","chicken-tikki"];
+h=`<p>Always use boneless, skinless chicken, checked for cartilage, cooked until no pink remains and the juices run clear (74 °C / 165 °F inside).</p><div class="cols"><div><b>14 months</b>${ul(["Pressure cook or simmer until very tender.","Shred, then mince or blend to rice-grain size.","Mix with ghee, dal or broth so it is moist.","Serve as a soft mash on a spoon."])}</div><div><b>2.5 years</b>${ul(["Shred into soft flakes or 1 cm soft pieces.","Tikki strips and keema crumbs work well.","Let your toddler self-feed with a spoon.","Still no dry chunks or bones."])}</div></div>${ul(["Always seat your toddler and stay with them while they eat.","Use separate boards for raw chicken, wash hands and refrigerate leftovers within 2 hours.","Use leftovers within 24 hours and reheat until piping hot, then cool to warm."])}`}
+else if(/egg/.test(s)){ids=["egg-uttapam","egg-dal-rice","egg-bhurji-roti"];
+h=`<p>Eggs are an easy complete protein. Serve them fully cooked with no runny yolk. Egg iron is absorbed less well than chicken iron, so pair eggs with a vitamin C food such as tomato, guava or lime. About one egg a day is common at this age, but ask your pediatrician about your toddler. Introduce eggs on their own at first. Hives, swelling, repeated vomiting or breathing trouble need urgent medical care.</p>`}
+else if(/vegetarian|plant|vegan|veg\b/.test(s)){ids=topR(r=>r.kind==="veg"&&r.fe>=1.8,"fe",4);
+h=`<p>Plant iron is non-heme, so absorption needs help.</p>${ul(["Add vitamin C to every iron meal: lemon, tomato, guava or amla.","Use moringa leaves, red amaranth, gongura, ragi, sesame and jaggery regularly.","Sprouting, soaking and fermenting improve absorption.","Keep milk, curd and tea away from iron meals.","Ask your pediatrician about iron screening and vitamin B12, especially if no dairy or egg is eaten."])}`}
+else if(/chicken|kodi|non-?veg|weight|iron|protein/.test(s)){ids=topR(r=>r.kind==="chicken",a.fe>0?"fe":"p",4);
+h=`<p>Chicken is the most useful iron and protein food at this age. Heme iron from chicken is absorbed well, and thigh meat has more iron than breast. These Andhra recipes fit ${a.label}:</p>${ul(["For weight gain, cook with 1 to 2 tsp ghee per serving, use thigh meat, and keep soups thick rather than watery.","Add nut powder (never pieces) to porridge or snacks for calories and healthy fats.","Aim for chicken 2 or 3 times a week, rotating with eggs and iron-rich vegetarian meals.","Use no Guntur red chili powder. Stay with turmeric, jeera, garlic and a pinch of pepper, and no salt under 2 years."])}<p>If weight gain is a concern, review the growth chart with your pediatrician.</p>`}
+else if(/nap|sleep|bedtime|wake/.test(s)){h=`<p>For ${a.label}, plan about <b>${fdur(a.nap)}</b> of afternoon sleep starting after lunch, with the nap ending by around 3:30 PM so bedtime at 8:30 to 9:00 PM works. Keep a steady wind-down: warm bath, story, dim lights. Use the wake-time slider to shift the whole day if your toddler wakes earlier or later.</p>`;ac=[{l:"Go to timetable",a:"go",v:"timetable"}]}
+else if(/picky|refus|fussy|not eating|appetite/.test(s)){h=`<p>Offer small portions and put the iron-rich food first when your toddler is hungriest. Keep milk and juice from filling little tummies before meals. A new food can take 10 to 15 tries, so keep exposures calm without pressure or screens. Pair a new food with a familiar one. If growth is slowing, see your pediatrician.</p>`}
+else if(/salt|chil+i|spice|jaggery|sugar|honey/.test(s)){h=`<p>Skip Guntur red chili powder. Use mild turmeric, jeera, garlic and a pinch of black pepper. Give no salt under 2 years and only a tiny pinch after. Keep jaggery and sweets small and occasional, since added sugar is best limited under 2. Honey is safe only after 12 months.</p>`}
+else if(/grocery|shopping/.test(s)){h=`<p>I can build a grouped grocery list from this week's plan.</p>`;ac=[{l:"Generate weekly grocery list",a:"grocery"}]}
+else{const t=s.split(/\W+/).filter(w=>w.length>2&&!/the|and|for|how|give|recipes?|what|can|with|toddler|andhra/.test(w));
+ids=R.filter(r=>t.some(w=>(r.name+" "+r.ing.map(i=>i[0]).join(" ")).toLowerCase().includes(w))).slice(0,4).map(r=>r.id);
+h=ids.length?`<p>These recipes match your question:</p>`:`<p>I can help with iron, protein and fiber planning, chicken and egg preparation, milk spacing, naps, night-feed weaning and grocery lists. Try one of the quick prompts below.</p>`}
+return{html:h,ids,actions:ac}}
+const Assistant={ask:async q=>localEngine(q)};
+
+const BOT='<svg class="bav" viewBox="38 6 124 116" aria-hidden="true"><use href="#botg"/></svg>';
+function chatShell(k){return `<div class="chead"><div class="bav-w">${BOT}</div><div><b>Poshi, BalaPoshana assistant</b><span><i class="live"></i> Online · knows all ${R.length} recipes</span></div></div><div class="msgs" data-msgs aria-live="polite"></div><div class="chips"><p class="chl">You could also ask</p>${QUICK.map(q=>`<button data-act="ask" data-q="${esc(q)}">${esc(q)}</button>`).join("")}</div><p class="disc">General guidance for healthy toddlers. It does not replace your pediatrician.</p><form class="inrow chatform"><input class="chatin" id="chatin-${k}" placeholder="Ask about meals, iron, naps or feeds" aria-label="Your question" autocomplete="off"><button class="btn" aria-label="Send">${ic("send",16)}</button></form>`}
+function updMsgs(){document.querySelectorAll("[data-msgs]").forEach(m=>{m.innerHTML=S.chat.map(msgHTML).join("");m.scrollTop=m.scrollHeight})}
+function renderDrawer(){const e=$("#droot");if(!S.drawer){e.innerHTML="";return}
+e.innerHTML=`<div class="scrim right" data-act="closeDrawer" data-scrim="1"><aside class="drawer" role="dialog" aria-modal="true" aria-label="AI Meal and Schedule Assistant"><button class="x dx" data-act="closeDrawer" aria-label="Close">${ic("x",18)}</button>${chatShell("drawer")}</aside></div>`;
+updMsgs();$("#chatin-drawer").focus()}
+function msgHTML(m){if(m.role==="u")return `<div class="m u">${esc(m.html)}</div>`;if(m.typing)return `<div class="m b"><span class="dots"><span></span><span></span><span></span></span></div>`;
+return `<div class="m b">${m.html}${m.ids&&m.ids.length?`<div class="rl">${m.ids.map(id=>`<button data-act="openRecipe" data-id="${id}">${esc(RB[id].name)} <span class="num" style="font-weight:500;color:var(--muted)">P ${RB[id].p} · Fe ${RB[id].fe} · F ${RB[id].f}</span></button>`).join("")}</div>`:""}${m.actions&&m.actions.length?`<div class="ac">${m.actions.map(x=>`<button data-act="${x.a}" data-v="${x.v==null?"":x.v}">${x.l}</button>`).join("")}</div>`:""}</div>`}
+async function ask(q){q=q.trim();if(!q)return;S.chat.push({role:"u",html:q});S.chat.push({role:"b",typing:true});updMsgs();
+const r=await Assistant.ask(q);await new Promise(z=>setTimeout(z,450));S.chat.pop();S.chat.push({role:"b",...r});updMsgs()}
+
+function refresh(){renderHeader();renderMeter();renderTimetable();renderRecipes();renderWeek();$("#tt-day").textContent=DAYS[S.day]}
+function go(v){const e=document.getElementById(v);if(e)e.scrollIntoView({behavior:"smooth",block:"start"})}
+function copyText(t){const fb=()=>{const ta=$("#sheet-text");if(ta){ta.focus();ta.select()}toast("Select the text and copy it")};
+try{navigator.clipboard.writeText(t).then(()=>toast("Copied"),fb)}catch(e){fb()}}
+function closeAll(){S.modal=null;S.drawer=false;renderModal();renderDrawer()}
+const ACT={
+setAge:d=>{S.age=d.v;save();refresh()},
+setDay:d=>{S.day=+d.v;save();refresh()},
+setFeeds:d=>{S.feeds=+d.v;save();renderTimetable();if(S.drawer)go("timetable")},
+nextTip:()=>{S.tip++;renderMeter()},
+applySwap:d=>{S.plan[S.day][d.slot]=d.id;save();refresh();toast("Swapped "+SLOTS.find(x=>x[0]===d.slot)[1].toLowerCase())},
+go:d=>{if(S.drawer){S.drawer=false;renderDrawer()}go(d.v)},
+filter:d=>{S.filter=d.v;renderRecipes()},
+openRecipe:d=>{S.drawer=false;renderDrawer();S.modal={type:"recipe",id:d.id,day:d.day==null?null:+d.day,slot:d.slot||null};renderModal()},
+closeModal:()=>{S.modal=null;renderModal()},
+openDrawer:()=>{const h=$("#hero").getBoundingClientRect();
+if(h.bottom>260){$("#dock").scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>{const i=$("#chatin-dock");if(i)i.focus({preventScroll:true})},500);return}
+S.modal=null;renderModal();S.drawer=true;renderDrawer()},
+showFeeds:d=>{S.drawer=false;renderDrawer();ACT.setFeeds(d);go("timetable")},
+closeDrawer:()=>{S.drawer=false;renderDrawer()},
+ask:d=>ask(d.q),
+assign:d=>{const day=+$("#mdl-day").value;S.plan[day][d.slot]=d.id;S.day=day;save();S.modal=null;renderModal();refresh();toast(`Added to ${DAYS[day]} ${SLOTS.find(x=>x[0]===d.slot)[1].toLowerCase()}`)},
+chart:()=>{S.modal={type:"chart"};renderModal()},
+copyText:d=>copyText(d.v==="chart"?chartText():groceryText()),
+grocery:()=>{if(S.drawer){S.drawer=false;renderDrawer()}S.groceryOpen=true;renderWeek();go("gr")}};
+document.addEventListener("click",e=>{const t=e.target.closest("[data-act]");if(!t)return;
+if(t.dataset.scrim&&e.target!==t)return;ACT[t.dataset.act]&&ACT[t.dataset.act](t.dataset)});
+document.addEventListener("input",e=>{const t=e.target;
+if(t.id==="wake"){S.wake=+t.value;save();renderTimetable()}
+else if(t.id==="rq"){S.q=t.value;renderRecipes()}});
+document.addEventListener("change",e=>{const t=e.target;
+if(t.id==="rm"){S.meal=t.value;renderRecipes()}
+else if(t.matches(".gg input")){S.checked[t.dataset.id]=t.checked}});
+document.addEventListener("submit",e=>{if(e.target.classList.contains("chatform")){e.preventDefault();const i=e.target.querySelector(".chatin"),v=i.value;i.value="";ask(v)}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&(S.modal||S.drawer))closeAll()});
+
+document.querySelectorAll("[data-ic]").forEach(el=>{el.innerHTML=ic(el.dataset.ic,+el.dataset.s||18)});
+$("#dock").innerHTML=chatShell("dock");
+S.chat.push({role:"b",html:`<p>Namaste! I'm Poshi. I know the recipes, the 24-hour timetable and the weekly plan in this app, and I follow the age group you pick above.</p><p>Pick a question below or type your own.</p>`,ids:[],actions:[]});updMsgs();
+const fabEl=$("#fab");const onScroll=()=>fabEl.classList.toggle("on",window.scrollY>$("#hero").offsetHeight*.8);window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+renderHeader();initTimetable();initRecipes();initWeek();refresh();
+</script>
